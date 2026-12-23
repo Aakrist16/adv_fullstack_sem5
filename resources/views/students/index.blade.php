@@ -6,63 +6,113 @@
 
     <x-navbar />
 
-    <h1>Students List</h1>
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
 
-    <x-alert />
+        <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
 
-    <a href="{{ route('students.create') }}">Add New Student</a>
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">
+                    Students List
+                </h1>
 
-    <br><br>
+                <p class="mt-2 text-sm text-gray-500">
+                    Manage and view all registered students.
+                </p>
+            </div>
 
-    {{-- Search Students --}}
-    <div class="form-group">
-        <label for="student-search">Search Students</label>
-        <input
-            type="search"
-            id="student-search"
-            placeholder="Search by name, email or phone..."
-        >
-    </div>
+            <a
+                href="{{ route('students.create') }}"
+                class="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+            >
+                + Add New Student
+            </a>
 
-    <br>
+        </div>
 
-    {{-- Students Table --}}
-    <table border="1" cellpadding="10">
+        <x-alert />
 
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Address</th>
-                <th>Date of Birth</th>
-                <th>Age</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+        <div class="mb-6 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
 
-        <tbody id="student-table-body">
-            <tr>
-                <td colspan="8">Loading students...</td>
-            </tr>
-        </tbody>
+            <label for="student-search" class="mb-2 block text-sm font-semibold text-gray-700">
+                Search Students
+            </label>
 
-    </table>
+            <input
+                type="search"
+                id="student-search"
+                placeholder="Search by name, email or phone..."
+                class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            >
 
-    <br>
+        </div>
 
-    {{-- Pagination --}}
-    <div>
-        <button type="button" id="previous-page" disabled>
-            Previous
-        </button>
+        <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
-        <span id="page-info">Page 1 of 1</span>
+            <div class="overflow-x-auto">
 
-        <button type="button" id="next-page" disabled>
-            Next
-        </button>
+                <table class="w-full min-w-[900px] text-left text-sm">
+
+                    <thead class="bg-gray-50 text-xs font-semibold uppercase tracking-wider text-gray-600">
+
+                        <tr>
+                            <th class="px-5 py-4">ID</th>
+                            <th class="px-5 py-4">Name</th>
+                            <th class="px-5 py-4">Email</th>
+                            <th class="px-5 py-4">Phone</th>
+                            <th class="px-5 py-4">Address</th>
+                            <th class="px-5 py-4">Date of Birth</th>
+                            <th class="px-5 py-4">Age</th>
+                            <th class="px-5 py-4">Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="student-table-body" class="divide-y divide-gray-100 text-gray-700">
+
+                        <tr>
+                            <td colspan="8" class="px-5 py-8 text-center text-gray-500">
+                                Loading students...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="flex flex-col items-center justify-between gap-4 border-t border-gray-200 px-5 py-4 sm:flex-row">
+
+                <span id="page-info" class="text-sm text-gray-600">
+                    Page 1 of 1
+                </span>
+
+                <div class="flex items-center gap-2">
+
+                    <button
+                        type="button"
+                        id="previous-page"
+                        disabled
+                        class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                        Previous
+                    </button>
+
+                    <button
+                        type="button"
+                        id="next-page"
+                        disabled
+                        class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                        Next
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
 
     <x-footer />
@@ -115,6 +165,8 @@
         function buildStudentRow(student) {
             const row = document.createElement('tr');
 
+            row.className = 'transition hover:bg-gray-50';
+
             const dateOfBirth = student.date_of_birth
                 ? student.date_of_birth.substring(0, 10)
                 : '';
@@ -131,35 +183,48 @@
 
             values.forEach(value => {
                 const cell = document.createElement('td');
+
+                cell.className = 'whitespace-nowrap px-5 py-4';
+
                 cell.textContent = value;
+
                 row.appendChild(cell);
             });
 
             // Actions
             const actionsCell = document.createElement('td');
 
+            actionsCell.className = 'whitespace-nowrap px-5 py-4';
+
             const editLink = document.createElement('a');
+
             editLink.href = `/students/${student.id}/edit`;
             editLink.textContent = 'Edit';
+            editLink.className = 'mr-3 font-semibold text-blue-600 transition hover:text-blue-800';
 
             const deleteForm = document.createElement('form');
+
             deleteForm.method = 'POST';
             deleteForm.action = `/students/${student.id}`;
-            deleteForm.style.display = 'inline';
+            deleteForm.className = 'inline';
 
             const csrfInput = document.createElement('input');
+
             csrfInput.type = 'hidden';
             csrfInput.name = '_token';
             csrfInput.value = csrfToken;
 
             const methodInput = document.createElement('input');
+
             methodInput.type = 'hidden';
             methodInput.name = '_method';
             methodInput.value = 'DELETE';
 
             const deleteButton = document.createElement('button');
+
             deleteButton.type = 'submit';
             deleteButton.textContent = 'Delete';
+            deleteButton.className = 'font-semibold text-red-600 transition hover:text-red-800';
 
             deleteForm.appendChild(csrfInput);
             deleteForm.appendChild(methodInput);
@@ -172,7 +237,6 @@
             });
 
             actionsCell.appendChild(editLink);
-            actionsCell.appendChild(document.createTextNode(' | '));
             actionsCell.appendChild(deleteForm);
 
             row.appendChild(actionsCell);
@@ -187,9 +251,12 @@
             if (students.length === 0) {
                 studentTableBody.innerHTML = `
                     <tr>
-                        <td colspan="8">No students found.</td>
+                        <td colspan="8" class="px-5 py-8 text-center text-gray-500">
+                            No students found.
+                        </td>
                     </tr>
                 `;
+
                 return;
             }
 
@@ -256,7 +323,7 @@
 
                 studentTableBody.innerHTML = `
                     <tr>
-                        <td colspan="8">
+                        <td colspan="8" class="px-5 py-8 text-center text-red-600">
                             Something went wrong. Please try again.
                         </td>
                     </tr>
